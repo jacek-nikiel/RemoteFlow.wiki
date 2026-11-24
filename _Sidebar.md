@@ -1,0 +1,33 @@
+**[Home](Home)**
+
+**🇬🇧 English**
+- [Installation](Installation)
+- [Getting started](Getting-Started)
+- [Connections and groups](Connections-and-Groups)
+- [SSH connections](SSH-Connections)
+- [SSH tunnels](SSH-Tunnels)
+- [SFTP file manager](SFTP-File-Manager)
+- [RDP connections](RDP-Connections)
+- [Tabs and split screen](Tabs-and-Split-Screen)
+- [Security and the vault](Security-and-Vault)
+- [Settings](Settings)
+- [Updates](Updates)
+- [Keyboard shortcuts](Keyboard-Shortcuts)
+- [Troubleshooting](Troubleshooting)
+- [Building from source](Building-from-Source)
+
+**🇵🇱 Polski**
+- [Instalacja](Instalacja)
+- [Pierwsze kroki](Pierwsze-kroki)
+- [Połączenia i grupy](Polaczenia-i-grupy)
+- [Połączenia SSH](Polaczenia-SSH)
+- [Tunele SSH](Tunele-SSH)
+- [Menedżer plików SFTP](Menedzer-plikow-SFTP)
+- [Połączenia RDP](Polaczenia-RDP)
+- [Zakładki i podział ekranu](Zakladki-i-podzial-ekranu)
+- [Bezpieczeństwo i sejf](Bezpieczenstwo-i-sejf)
+- [Ustawienia](Ustawienia)
+- [Aktualizacje](Aktualizacje)
+- [Skróty klawiszowe](Skroty-klawiszowe)
+- [Rozwiązywanie problemów](Rozwiazywanie-problemow)
+- [Budowanie ze źródeł](Budowanie-ze-zrodel)

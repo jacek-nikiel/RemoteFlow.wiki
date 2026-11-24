@@ -1,0 +1,44 @@
+🇵🇱 [Wersja polska](Polaczenia-RDP)
+
+# RDP connections
+
+## RDP clients
+
+| Client | System | When |
+|---|---|---|
+| **Built-in** (IronRDP, WebAssembly) | Windows, Linux | Default. Session in a tab, resolution follows the window. |
+| **FreeRDP in the app window** | Linux | *Settings → RDP client (Linux)*. The native client (multi-threaded, H.264) draws the session in the tab – faster with video and scrolling. Needs `xfreerdp3` and X11 (on Wayland the program then runs via XWayland). Takes effect after a restart. |
+| **External window** | Windows: `mstsc`, Linux: FreeRDP | Button in the session; FreeRDP with `/gfx` and `/network:auto`. An `.rdp` file for mstsc can also be downloaded. |
+
+## Login and domain
+
+In the *Authentication & keys* tab:
+- domain account: `user` + the **Windows domain** field, or `DOMAIN\user`, or UPN `user@domain.local`,
+- server's local account: `.\account`.
+
+The same works in the built-in client, FreeRDP and mstsc. On a login error the program shows the specific cause (wrong password, account locked/disabled, expired password, no Remote Desktop rights, etc.).
+
+## Connection RDP settings
+
+- **Resolution** (width/height in pixels),
+- **Play sound from the remote desktop**,
+- **Clipboard synchronisation** – switching it off applies to all clients (built-in, FreeRDP, mstsc),
+- **File exchange folder** (*General* tab) – local folder for files exchanged with the session; empty = default folder.
+
+## Clipboard and files
+
+- Text in both directions.
+- **Windows:** files copied in the session can be pasted in Explorer (and the other way round).
+- **Linux:** files are exchanged through the exchange folder (in a FreeRDP session visible as the drive `\\tsclient\RemoteFlow`). The **Files & clipboard** panel uploads files/folders to Windows, downloads files copied in Windows and opens the exchange folder.
+- **Local drives and the home folder are never shared with the server.**
+
+## In-session tools
+
+- **Key sequences:** Ctrl+Alt+Del, Ctrl+Shift+Esc, Win, Win+R, Win+L, Alt+Tab, Alt+F4 and more; "Type text" sends text as keystrokes (when the clipboard does not work, e.g. on the login screen).
+- **Copy session password** to the local and remote clipboard.
+- **Full screen**, **Fit to window**, **100% (1:1)**.
+- **Performance statistics** – data rate, screen updates, drawing time, load.
+
+## Certificates
+
+The server certificate is remembered on the first connection (shared by the built-in client and FreeRDP). When it changes, the old and new SHA-256 fingerprints are shown – confirm the change with the administrator before accepting. Older servers (e.g. Windows Server 2012) are handled by automatically falling back to the system TLS stack (Schannel / OpenSSL).
