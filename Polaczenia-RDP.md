@@ -36,7 +36,9 @@ To samo działa we wbudowanym kliencie, FreeRDP i mstsc. Przy błędzie logowani
 
 - **Sekwencje klawiszy:** Ctrl+Alt+Del, Ctrl+Shift+Esc, Win, Win+R, Win+L, Alt+Tab, Alt+F4 i inne; „Wpisz tekst” wysyła tekst jako naciśnięcia klawiszy (gdy schowek nie działa, np. na ekranie logowania).
 - **Kopiuj hasło sesji** do schowka lokalnego i zdalnego.
-- **Pełny ekran**, **Dopasuj do okna**, **100% (1:1)**.
+- **Pełny ekran**; przy stałej rozdzielczości także **Dopasuj** (cały pulpit przeskalowany do okna, w górę lub w dół) albo **100% (1:1)** (jeden piksel zdalny na jeden piksel ekranu, z paskami przewijania, gdy jest większy). W trybie *Auto* pulpit ma zawsze rozmiar okna, więc przełącznika nie ma.
+
+**Skalowanie ekranu (4K, 150–200%):** w trybie rozdzielczości *Dopasuj do okna (Auto)* pulpit zdalny ma pełną rozdzielczość ekranu, a serwer dostaje Twój współczynnik skalowania – tekst ma zwykłą wielkość, ale jest ostry, jak w kliencie Microsoft. Przy słabym łączu wybierz z listy stałą, niższą rozdzielczość. Stałe rozdzielczości z listy bez zmian. Starsze serwery bez Display Control (przed Windows 8.1 / Server 2012 R2) dostają pełną rozdzielczość, ale bez skalowania – tekst jest wtedy mniejszy.
 - **Statystyki wydajności** – przepustowość, aktualizacje ekranu, czas rysowania, obciążenie.
 
 ## Certyfikaty

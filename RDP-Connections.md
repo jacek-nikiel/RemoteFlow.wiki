@@ -36,7 +36,9 @@ The same works in the built-in client, FreeRDP and mstsc. On a login error the p
 
 - **Key sequences:** Ctrl+Alt+Del, Ctrl+Shift+Esc, Win, Win+R, Win+L, Alt+Tab, Alt+F4 and more; "Type text" sends text as keystrokes (when the clipboard does not work, e.g. on the login screen).
 - **Copy session password** to the local and remote clipboard.
-- **Full screen**, **Fit to window**, **100% (1:1)**.
+- **Full screen**; with a fixed resolution also **Fit** (the whole desktop scaled to the window, up or down) or **100% (1:1)** (one remote pixel per screen pixel, scroll bars when it is larger). In the *Auto* mode the desktop always has the size of the window, so the switch is hidden.
+
+**Display scaling (4K, 150–200%):** in the *Fit to window (Auto)* resolution mode the remote desktop gets the full screen resolution and the server gets your scaling factor – text has the usual size but is sharp, as in the Microsoft client. On a weak connection choose a fixed, lower resolution from the list. Fixed resolutions from the list are not affected. Older servers without Display Control (before Windows 8.1 / Server 2012 R2) get the full resolution, but no scaling – text is then smaller.
 - **Performance statistics** – data rate, screen updates, drawing time, load.
 
 ## Certificates
