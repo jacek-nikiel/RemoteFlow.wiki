@@ -15,6 +15,7 @@ Dwupanelowy menedżer plików (jak WinSCP / FileZilla) otwierasz przyciskiem **P
 - **Przeciągnij** między panelami, na wybrany katalog albo z systemowego menedżera plików.
 - **Wyślij pliki ze schowka systemu** – wysyła pliki skopiowane w Eksploratorze / menedżerze plików (Ctrl+C).
 - Pasek postępu pokazuje pliki i ilość danych. **Przerwij** zatrzymuje transfer – pliki już przesłane zostają.
+- Okno można zamknąć w trakcie transferu – trwa on dalej w tle. Przycisk **Pliki (SFTP)** w terminalu jest wtedy bursztynowy, z kręcącą się ikoną i ilością przesłanych danych; po zakończeniu zostaje zielony (gotowe) albo czerwony (błąd lub przerwanie) do ponownego otwarcia okna. Podpowiedź przycisku podaje szczegóły.
 - Gdy element już istnieje w miejscu docelowym, program pyta o **zastąpienie** (pliki są nadpisywane, zawartość katalogów łączona).
 
 ### Bezpieczne nadpisywanie

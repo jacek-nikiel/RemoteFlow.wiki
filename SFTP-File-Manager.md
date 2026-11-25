@@ -15,6 +15,7 @@ Open the two-pane file manager (like WinSCP / FileZilla) with the **Files (SFTP)
 - **Drag** between panes, onto a folder, or from the system file manager.
 - **Upload files from the system clipboard** – uploads files copied in Explorer / the file manager (Ctrl+C).
 - The progress bar shows files and transferred data. **Stop** cancels the transfer – files already transferred stay.
+- The window can be closed during a transfer – it keeps running in the background. The **Files (SFTP)** button of the terminal is then amber with a spinner and the amount transferred; when it ends, the button stays green (done) or red (error or cancelled) until the window is opened again. Its tooltip has the details.
 - When an item already exists at the target, you are asked to **replace** it (files are overwritten, folder contents merged).
 
 ### Safe overwriting
