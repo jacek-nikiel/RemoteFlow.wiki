@@ -4,6 +4,8 @@
 
 Define tunnels in the SSH connection editor, **SSH tunnels** tab. They start with the session and close with its tab. The number of active tunnels is shown on the **Tunnels (N)** button in the terminal and in the footer of the connection tree.
 
+**Click the Tunnels (N) button** to open the tunnels window of the tab. For each tunnel it shows where it listens and where it leads, whether it works (**Active**; **Error** with the reason – e.g. a busy local port or a remote port the server refused; a remote tunnel **Waiting for the server connection**) and how many connections go through it now. The address of a local or SOCKS5 tunnel can be copied with one click, and a local tunnel can be opened in the browser (`http://127.0.0.1:port/`, `https` for target ports 443 and 8443). The bar at the top says whether the SSH connection that carries the tunnels is up. The window refreshes every second.
+
 <img src="https://raw.githubusercontent.com/jacek-nikiel/RemoteFlow/main/docs/screenshots/tunnels-en.png" alt="SSH tunnels in the connection editor" width="640">
 
 | Type | OpenSSH equivalent | Use |
