@@ -57,6 +57,10 @@ Pliki binarne otwierają się w widoku HEX, obrazy jako obraz, pozostałe jako t
 - Jeśli plik **zmienił się od otwarcia** (zapisał go inny program lub inna osoba), program pyta, czy go nadpisać.
 - Zamknięcie (**Esc**) z niezapisanymi zmianami pyta: **Zapisz** / **Odrzuć zmiany** / **Anuluj**. Cofnięcie zmian (Ctrl+Z) do stanu z dysku usuwa znacznik zmian.
 
+## Dane programu RemoteFlow
+
+Pliku sejfu, jego kopii zapasowych i ustawień wyświetlania (`display.json`) nie da się z tego okna podejrzeć, edytować, nadpisać, usunąć ani wysłać na serwer, a folderu, który je zawiera, nie da się usunąć – kopię sejfu zrobisz w *Ustawienia → Kopie zapasowe sejfu* albo eksportem. Panel lokalny działa tylko przy odblokowanym sejfie.
+
 ## Katalogi startowe
 
 Domyślnie otwierają się katalogi domowe. Przycisk z pinezką **Zapamiętaj katalogi** zapisuje bieżący katalog lokalny i zdalny dla tego połączenia; można je też ustawić w oknie połączenia (**Katalogi startowe SFTP**) i przywrócić domyślne.

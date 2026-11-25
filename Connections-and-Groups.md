@@ -56,4 +56,6 @@ If a connection uses password login and the password is empty, the program asks:
 | **`.rfvault`** | Encrypted RemoteFlow export (password min. 8 characters). The whole database or selected groups with subgroups and the credential profiles they use; connections without a group can be included separately. |
 | **JSON** | Plain text file for scripts or audits – requires explicit confirmation because it contains passwords in clear text. |
 
+The export file is saved where you choose in the system **Save as** dialog; the message shows its full path (on Unix the file is readable only by you).
+
 When importing you can **merge with the existing database** instead of replacing it.

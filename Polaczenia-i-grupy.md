@@ -56,4 +56,6 @@ Zakładka **Tagi & Notatki**: tagi rozdzielane przecinkami (np. `web, staging, d
 | **`.rfvault`** | Zaszyfrowany eksport RemoteFlow (hasło min. 8 znaków). Cała baza albo wybrane grupy z podgrupami i używanymi profilami poświadczeń; połączenia bez grupy można dołączyć osobno. |
 | **JSON** | Jawny plik tekstowy do skryptów lub audytu – wymaga wyraźnego potwierdzenia, bo zawiera hasła otwartym tekstem. |
 
+Plik eksportu zapisujesz w wybranym miejscu w systemowym oknie **Zapisz jako**; komunikat podaje jego pełną ścieżkę (na Unix plik jest dostępny tylko dla Ciebie).
+
 Przy imporcie można **połączyć z istniejącą bazą (Merge)** zamiast ją zastępować.

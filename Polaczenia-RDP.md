@@ -8,7 +8,7 @@
 |---|---|---|
 | **Wbudowany** (IronRDP, WebAssembly) | Windows, Linux | Domyślny. Sesja w zakładce, rozdzielczość dopasowana do okna. |
 | **FreeRDP w oknie aplikacji** | Linux | *Ustawienia → Klient RDP (Linux)*. Natywny klient (wiele wątków, H.264) rysuje sesję w zakładce – szybszy przy wideo i przewijaniu. Wymaga `xfreerdp3` i X11 (na Waylandzie program uruchamia się przez XWayland). Zmiana działa po ponownym uruchomieniu. |
-| **Zewnętrzne okno** | Windows: `mstsc`, Linux: FreeRDP | Przycisk w sesji; FreeRDP z `/gfx` i `/network:auto`. Plik `.rdp` dla mstsc można też pobrać. |
+| **Zewnętrzne okno** | Windows: `mstsc`, Linux: FreeRDP | Przycisk w sesji; FreeRDP z `/gfx` i `/network:auto`. Plik `.rdp` dla mstsc można też zapisać (**Zapisz .rdp…**, w wybranym miejscu). |
 
 ## Logowanie i domena
 

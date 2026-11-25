@@ -57,6 +57,10 @@ Binary files open in the HEX view, images as images, everything else as text –
 - If the file **changed since it was opened** (another program or person saved it), you are asked whether to overwrite it.
 - Closing (**Esc**) with unsaved changes asks: **Save** / **Discard changes** / **Cancel**. Undoing (Ctrl+Z) back to the saved state clears the modified mark.
 
+## RemoteFlow's own data
+
+The vault file, its backups and the display settings (`display.json`) cannot be previewed, edited, overwritten, deleted or uploaded from this window, and a folder containing them cannot be deleted – back up the vault in *Settings → Vault backups* or with an export. The local pane works only while the vault is unlocked.
+
 ## Start folders
 
 Home folders open by default. The pin button **Save folders** saves the current local and remote folder for this connection; they can also be set in the connection editor (**SFTP start folders**) and reset to the defaults.

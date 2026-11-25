@@ -8,7 +8,7 @@
 |---|---|---|
 | **Built-in** (IronRDP, WebAssembly) | Windows, Linux | Default. Session in a tab, resolution follows the window. |
 | **FreeRDP in the app window** | Linux | *Settings → RDP client (Linux)*. The native client (multi-threaded, H.264) draws the session in the tab – faster with video and scrolling. Needs `xfreerdp3` and X11 (on Wayland the program then runs via XWayland). Takes effect after a restart. |
-| **External window** | Windows: `mstsc`, Linux: FreeRDP | Button in the session; FreeRDP with `/gfx` and `/network:auto`. An `.rdp` file for mstsc can also be downloaded. |
+| **External window** | Windows: `mstsc`, Linux: FreeRDP | Button in the session; FreeRDP with `/gfx` and `/network:auto`. An `.rdp` file for mstsc can also be saved (**Save .rdp…**, where you choose). |
 
 ## Login and domain
 
