@@ -4,7 +4,7 @@
 
 Tunele definiujesz w oknie połączenia SSH, w zakładce **Tunele SSH**. Uruchamiają się razem z sesją i są zamykane razem z jej zakładką. Liczbę aktywnych tuneli widać na przycisku **Tunele (N)** w terminalu i w stopce drzewa połączeń.
 
-**Kliknij przycisk Tunele (N)**, aby otworzyć okno tuneli zakładki. Przy każdym tunelu widać, gdzie nasłuchuje i dokąd prowadzi, czy działa (**Aktywny**; **Błąd** z przyczyną – np. zajęty port lokalny albo port zdalny, na który serwer nie pozwolił; tunel zdalny **Czeka na połączenie z serwerem**) oraz ile połączeń przechodzi przez niego w tej chwili. Adres tunelu lokalnego lub SOCKS5 skopiujesz jednym kliknięciem, a tunel lokalny otworzysz w przeglądarce (`http://127.0.0.1:port/`, `https` dla portów celu 443 i 8443). Pasek u góry mówi, czy działa połączenie SSH, które przenosi tunele. Okno odświeża się co sekundę.
+**Kliknij przycisk Tunele (N)**, aby otworzyć listę tuneli zakładki tuż pod przyciskiem. Przy każdym tunelu widać, gdzie nasłuchuje i dokąd prowadzi, czy działa (**Aktywny**; **Błąd** z przyczyną – np. zajęty port lokalny albo port zdalny, na który serwer nie pozwolił; tunel zdalny **Czeka na połączenie z serwerem**) oraz ile połączeń przechodzi przez niego w tej chwili. Adres tunelu lokalnego lub SOCKS5 skopiujesz jednym kliknięciem, a tunel lokalny otworzysz w przeglądarce (`http://127.0.0.1:port/`, `https` dla portów celu 443 i 8443). Wiersz u góry mówi, czy działa połączenie SSH, które przenosi tunele. Lista odświeża się co sekundę; zamyka ją Esc albo kliknięcie obok.
 
 <img src="https://raw.githubusercontent.com/jacek-nikiel/RemoteFlow/main/docs/screenshots/tunnels.png" alt="Tunele SSH w oknie połączenia" width="640">
 
