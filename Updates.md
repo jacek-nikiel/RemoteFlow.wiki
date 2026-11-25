@@ -20,6 +20,7 @@ Installing closes the program and **all active connections** – the notice warn
 | Windows – `.msi` | In place |
 | Linux – AppImage | The `.AppImage` file is replaced |
 | Linux – `.deb` / `.rpm` | Installed with `pkexec` (administrator password prompt) |
+| Linux – Arch package (pacman, also AUR) | Not installed by the program: the notice shows **Download the new version** (Releases page); install it with `sudo pacman -U ./remoteflow-X.Y.Z-1-x86_64.pkg.tar.zst`, an AUR package with your AUR helper |
 | **Portable copy** (bare executable or the `remoteflow.portable` marker) | Downloads the signed **portable build** (not an installer), replaces its own file in the same folder and restarts. On Windows the previous file stays briefly as `remoteflow.exe.old` and is removed at the next start. The vault and settings stay. |
 
 The program folder must be writable. If it is not (or the release has no portable build for your system), the notice shows **Download the new version**, which opens the Releases page.

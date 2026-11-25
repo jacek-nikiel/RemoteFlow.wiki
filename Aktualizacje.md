@@ -20,6 +20,7 @@ Instalacja zamyka program i **wszystkie aktywne połączenia** – okienko o tym
 | Windows – `.msi` | Na miejscu |
 | Linux – AppImage | Plik `.AppImage` jest podmieniany |
 | Linux – `.deb` / `.rpm` | Instalacja przez `pkexec` (pytanie o hasło administratora) |
+| Linux – paczka Arch (pacman, także AUR) | Program jej nie instaluje: okienko pokazuje **Pobierz nową wersję** (strona wydań); zainstaluj ją poleceniem `sudo pacman -U ./remoteflow-X.Y.Z-1-x86_64.pkg.tar.zst`, paczkę z AUR – swoim pomocnikiem AUR |
 | **Kopia przenośna** (sam plik programu albo znacznik `remoteflow.portable`) | Pobiera podpisaną **wersję przenośną** (nie instalator), zastępuje nią swój plik w tym samym folderze i uruchamia się ponownie. Na Windows poprzedni plik zostaje chwilowo jako `remoteflow.exe.old` i jest usuwany przy następnym uruchomieniu. Sejf i ustawienia zostają. |
 
 Folder programu musi być zapisywalny. Jeśli nie jest (albo wydanie nie ma wersji przenośnej dla Twojego systemu), okienko pokazuje przycisk **Pobierz nową wersję**, który otwiera stronę wydań.
