@@ -13,7 +13,7 @@ Gotowe wersje są na stronie [Releases](https://github.com/jacek-nikiel/RemoteFl
 | Linux x86_64 | `remoteflow_X.Y.Z_amd64-portable` | Wersja przenośna – sam plik programu (`chmod +x`). Aktualizuje się sama. |
 | Debian / Ubuntu | `remoteflow_X.Y.Z_amd64.deb` | Aktualizacja przez `pkexec` (hasło administratora). |
 | Fedora / openSUSE | `remoteflow-X.Y.Z-1.x86_64.rpm` | Aktualizacja przez `pkexec`. |
-| Arch Linux / CachyOS / Manjaro | `remoteflow-X.Y.Z-1-x86_64.pkg.tar.zst` | Instalacja i aktualizacja przez `pacman` (program informuje o nowych wersjach). Od wydania po 1.15.1. |
+| Arch Linux / CachyOS / Manjaro | `remoteflow-X.Y.Z-1-x86_64.pkg.tar.zst` | Instalacja i aktualizacja przez `pacman` (program informuje o nowych wersjach). Od wersji 1.16.0. |
 
 ## Windows
 
