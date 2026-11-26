@@ -22,10 +22,10 @@ Secrets are decrypted in the Rust backend only while used and wiped from memory 
 
 ## Locking
 
-- **Manually:** padlock in the header or **Ctrl+L**.
+- **Manually:** padlock in the header or **Ctrl+Shift+L** (also in a session; **Ctrl+L** outside a session).
 - **Automatically when idle:** 5 / 15 (default) / 30 / 60 min or never.
 - **Together with the system:** Windows (Win+L, screen saver with lock), Linux (logind, ScreenSaver D-Bus).
-- **PIN (Quick Unlock):** 4–8 digits instead of the long password. The PIN-protected key exists only in memory – after restarting the program the Master Password is needed. After 3 wrong PIN attempts the Master Password is required.
+- **PIN (Quick Unlock):** 4–12 digits instead of the long password. The PIN-protected key exists only in memory – after restarting the program the Master Password is needed. After 3 wrong PIN attempts the Master Password is required.
 - Open sessions keep running while locked; an unfinished connection edit is preserved.
 
 ## Backups

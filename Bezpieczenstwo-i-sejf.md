@@ -22,10 +22,10 @@ Sekrety są odszyfrowywane w backendzie Rust tylko na czas użycia i czyszczone 
 
 ## Blokada
 
-- **Ręcznie:** kłódka w nagłówku lub **Ctrl+L**.
+- **Ręcznie:** kłódka w nagłówku lub **Ctrl+Shift+L** (także w sesji; **Ctrl+L** poza sesją).
 - **Automatycznie po bezczynności:** 5 / 15 (domyślnie) / 30 / 60 min albo nigdy.
 - **Razem z systemem:** Windows (Win+L, wygaszacz z blokadą), Linux (logind, ScreenSaver D-Bus).
-- **PIN (Quick Unlock):** 4–8 cyfr zamiast długiego hasła. Klucz zabezpieczony PIN-em istnieje tylko w pamięci – po ponownym uruchomieniu programu potrzebne jest Master Password. Po 3 błędnych próbach PIN-u wymagane jest Master Password.
+- **PIN (Quick Unlock):** 4–12 cyfr zamiast długiego hasła. Klucz zabezpieczony PIN-em istnieje tylko w pamięci – po ponownym uruchomieniu programu potrzebne jest Master Password. Po 3 błędnych próbach PIN-u wymagane jest Master Password.
 - Otwarte sesje działają dalej w czasie blokady; niedokończona edycja połączenia zostaje zachowana.
 
 ## Kopie zapasowe

@@ -15,6 +15,7 @@ Every session has a tab with a state icon (connecting / connected / disconnected
 |---|---|
 | Reconnect | New connection in the same tab (also **F5** / **Ctrl+R**) |
 | Open in a new tab | Duplicate the session |
+| Save the connection in the vault… | Quick connections only (see [Command palette](Connections-and-Groups#command-palette-and-quick-connect)) |
 | Copy login / Copy password to clipboard | |
 | Move to the beginning / end / left / right | Without disconnecting |
 | Split right / Split down | Opens the session in a new pane |
@@ -24,6 +25,10 @@ Every session has a tab with a state icon (connecting / connected / disconnected
 | Close all | |
 
 Confirmations before closing connections and the program can be switched off in *Settings → Confirmations*.
+
+### Restore previous sessions
+
+With *Settings → Confirmations → Restore previous sessions* on (off by default), the tabs open when the program was closed – in the same order, with the same layout and panes – are opened again after unlocking. The list is kept in the encrypted vault and updated while you work, so it also survives a crash or a shutdown. Connections deleted in the meantime and quick connections are skipped; key passphrases and empty passwords are asked for one by one.
 
 ## Split screen
 
@@ -43,4 +48,4 @@ Layout buttons above the workspace:
 - **Drag a pane's title bar** onto another pane to swap the sessions.
 - In an empty pane, pick a session from the list of available connections.
 - Pane borders can be moved; the button in a pane's bar maximizes it to the whole area.
-- **Ctrl+B** hides the connection tree to give sessions more room.
+- **Ctrl+Shift+B** hides the connection tree to give sessions more room.

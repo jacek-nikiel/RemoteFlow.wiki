@@ -6,10 +6,24 @@
 
 | Shortcut | Action |
 |---|---|
-| **Ctrl+L** | Lock the program (PIN or Master Password) |
-| **Ctrl+B** | Show / hide the connection tree |
-| **F5** / **Ctrl+R** | Reconnect the active session |
+| **Ctrl+Shift+L** | Lock the program (PIN or Master Password) – works everywhere, also in a session |
+| **Ctrl+Shift+B** | Show / hide the connection tree – works everywhere, also in a session |
+| **Ctrl+L** / **Ctrl+B** | As above, but only outside a session |
+| **Ctrl+Shift+K** | Command palette and Quick Connect – works everywhere, also in a session |
+| **Ctrl+K** | Command palette (outside a session) |
+| **F5** / **Ctrl+R** | Reconnect the active session (outside a session) |
 | **Esc** | Close a dialog / menu; cancel dragging a tab |
+
+In an SSH terminal or an RDP picture, Ctrl+L, Ctrl+B, Ctrl+K, Ctrl+R and F5 go to the remote side (clear screen, tmux prefix, cut to the end of the line, history search, address bar or refresh in Windows).
+
+## Command palette
+
+| Shortcut | Action |
+|---|---|
+| **↑ ↓ PgUp PgDn** | Move in the list |
+| **Enter** | Connect / go to the open tab; on a typed address – Quick Connect |
+| **Shift+Enter** | Open another tab even when the connection is already open |
+| **Esc** | Back (Quick Connect) / close |
 
 ## Connection tree
 
@@ -40,6 +54,7 @@
 | **Ctrl+A** | Select all |
 | **F3** | View the selected file (read-only) |
 | **F4** | Edit the selected file |
+| **F2** | Rename the selected item |
 | **Delete** | Delete (server: permanently, this computer: to the trash) |
 | **Esc** | Close |
 

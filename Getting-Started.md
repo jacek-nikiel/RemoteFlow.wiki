@@ -38,4 +38,4 @@ In [Settings](Settings) it is worth to:
 - choose the **auto-lock** time and locking together with the operating system,
 - check the folder and frequency of **vault backups**.
 
-Lock the program manually with the padlock button in the header or **Ctrl+L**.
+Lock the program manually with the padlock button in the header or **Ctrl+Shift+L**.

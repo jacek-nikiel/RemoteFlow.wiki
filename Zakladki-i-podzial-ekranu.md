@@ -15,6 +15,7 @@ Każda sesja ma zakładkę z ikoną stanu (łączenie / połączono / rozłączo
 |---|---|
 | Połącz ponownie | Nowe połączenie w tej samej zakładce (też **F5** / **Ctrl+R**) |
 | Otwórz w nowej karcie | Duplikat sesji |
+| Zapisz połączenie w sejfie… | Tylko szybkie połączenia (zob. [Paleta poleceń](Polaczenia-i-grupy#paleta-poleceń-i-szybkie-połączenie)) |
 | Kopiuj login / Kopiuj hasło do schowka | |
 | Przenieś na początek / koniec / w lewo / w prawo | Bez rozłączania |
 | Podziel w prawo / Podziel w dół | Otwiera sesję w nowym panelu |
@@ -24,6 +25,10 @@ Każda sesja ma zakładkę z ikoną stanu (łączenie / połączono / rozłączo
 | Zamknij wszystkie | |
 
 Pytania przed zamknięciem połączeń i programu można wyłączyć w *Ustawienia → Potwierdzenia*.
+
+### Przywracanie poprzednich sesji
+
+Gdy w *Ustawienia → Potwierdzenia* włączysz *Przywróć poprzednie sesje* (domyślnie wyłączone), po odblokowaniu otwierają się karty otwarte przy zamknięciu programu – w tej samej kolejności, z tym samym układem i panelami. Lista jest w zaszyfrowanym sejfie i aktualizowana na bieżąco, więc przetrwa też awarię albo wyłączenie komputera. Połączenia usunięte w międzyczasie i szybkie połączenia są pomijane; o hasła kluczy i puste hasła program pyta po kolei.
 
 ## Podział ekranu
 
@@ -43,4 +48,4 @@ Przyciski układu nad obszarem roboczym:
 - **Przeciągnij pasek tytułu panelu** na inny panel, aby zamienić sesje miejscami.
 - W pustym panelu wybierz sesję z listy dostępnych połączeń.
 - Granice między panelami można przesuwać; przycisk w pasku panelu rozwija go na cały obszar.
-- **Ctrl+B** chowa drzewo połączeń, dając więcej miejsca na sesje.
+- **Ctrl+Shift+B** chowa drzewo połączeń, dając więcej miejsca na sesje.

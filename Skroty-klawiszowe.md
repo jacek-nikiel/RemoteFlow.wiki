@@ -6,10 +6,24 @@
 
 | Skrót | Działanie |
 |---|---|
-| **Ctrl+L** | Zablokuj program (PIN lub Master Password) |
-| **Ctrl+B** | Pokaż / ukryj drzewo połączeń |
-| **F5** / **Ctrl+R** | Połącz ponownie aktywną sesję |
+| **Ctrl+Shift+L** | Zablokuj program (PIN lub Master Password) – działa wszędzie, także w sesji |
+| **Ctrl+Shift+B** | Pokaż / ukryj drzewo połączeń – działa wszędzie, także w sesji |
+| **Ctrl+L** / **Ctrl+B** | Jak wyżej, ale tylko poza sesją |
+| **Ctrl+Shift+K** | Paleta poleceń i szybkie połączenie – działa wszędzie, także w sesji |
+| **Ctrl+K** | Paleta poleceń (poza sesją) |
+| **F5** / **Ctrl+R** | Połącz ponownie aktywną sesję (poza sesją) |
 | **Esc** | Zamknij okno dialogowe / menu; przerwij przeciąganie zakładki |
+
+W terminalu SSH i w obrazie RDP klawisze Ctrl+L, Ctrl+B, Ctrl+K, Ctrl+R i F5 trafiają do zdalnego systemu (czyszczenie ekranu, prefiks tmux, wycięcie do końca linii, wyszukiwanie w historii, pasek adresu lub odświeżanie w Windows).
+
+## Paleta poleceń
+
+| Skrót | Działanie |
+|---|---|
+| **↑ ↓ PgUp PgDn** | Poruszanie się po liście |
+| **Enter** | Połącz / przejdź do otwartej karty; przy wpisanym adresie – szybkie połączenie |
+| **Shift+Enter** | Otwórz kolejną kartę, nawet gdy połączenie jest już otwarte |
+| **Esc** | Wstecz (szybkie połączenie) / zamknij |
 
 ## Drzewo połączeń
 
@@ -40,6 +54,7 @@
 | **Ctrl+A** | Zaznacz wszystko |
 | **F3** | Podgląd zaznaczonego pliku (tylko do odczytu) |
 | **F4** | Edycja zaznaczonego pliku |
+| **F2** | Zmiana nazwy zaznaczonego elementu |
 | **Delete** | Usuń (serwer: trwale, ten komputer: do kosza) |
 | **Esc** | Zamknij |
 

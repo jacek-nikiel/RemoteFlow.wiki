@@ -30,12 +30,15 @@ Plik jest zapisywany najpierw do pliku tymczasowego obok docelowego (`.nazwa.rf-
 | **Backspace** | Katalog nadrzędny |
 | **Ctrl+R** | Odśwież panel z fokusem (oba, gdy fokus jest gdzie indziej) |
 | **Ctrl+A** | Zaznacz wszystko |
+| **F2** | Zmień nazwę zaznaczonego elementu (w miejscu; **Enter** zapisuje, **Esc** anuluje) |
 | **Delete** | Usuń zaznaczone: na serwerze trwale, na tym komputerze do kosza (katalogi z zawartością, po potwierdzeniu) |
 | **Esc** | Zamknij okno |
 
 - **Filtr** – pisanie filtruje bieżący katalog, **Enter** przeszukuje także podkatalogi.
 - **Nowy katalog** i **Nowy plik** – po obu stronach (przyciski w pasku panelu lub menu kontekstowe). Nowy pusty plik otwiera się od razu w edytorze; istniejący plik o tej nazwie nigdy nie zostanie nadpisany.
 - **Usuwanie** – po obu stronach (przycisk kosza, **Delete** albo menu kontekstowe). Na serwerze trwale; na tym komputerze do Kosza (Windows) / kosza pulpitu (Linux), skąd można przywrócić. Gdy kosz jest niedostępny (np. dysk sieciowy), program pyta o trwałe usunięcie. Folderu domowego ani katalogu głównego dysku nie da się usunąć.
+- **Zmiana nazwy / przenoszenie** – **F2** albo *Zmień nazwę (F2)* w menu kontekstowym zmienia nazwę w miejscu. *Przenieś do…* przenosi zaznaczone elementy do innego katalogu po tej samej stronie (wpisz jego ścieżkę); można też **przeciągnąć elementy na katalog w tym samym panelu**. Nic nie jest nadpisywane – istniejąca nazwa jest zgłaszana, a katalogu nie da się przenieść do niego samego. Na tym komputerze nie da się przenieść na inny dysk (skopiuj i usuń).
+- **Uprawnienia (chmod)** – na serwerze, *Uprawnienia…* w menu kontekstowym: odczyt/zapis/wykonanie dla właściciela, grupy i innych, SUID/SGID/sticky albo zapis ósemkowy (np. `755`). Dla katalogów *Również zawartość katalogów* zmienia uprawnienia rekurencyjnie – plików i katalogów, tylko plików albo tylko katalogów (np. `755` dla katalogów, `644` dla plików). Dowiązania symboliczne są pomijane. Uprawnienia elementu na serwerze widać w jego podpowiedzi (`rwxr-xr-x (755)`).
 - **Katalog z terminala** – panel serwera przechodzi do katalogu, w którym jesteś w terminalu SSH (także w zagnieżdżonej powłoce; nic nie jest wpisywane do terminala). Działa na serwerach Linux (`/proc`); na innych, gdy powłoka zgłasza katalog (OSC 7).
 
 ## Podgląd i edycja plików

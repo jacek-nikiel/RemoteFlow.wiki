@@ -6,9 +6,9 @@
 
 ![Drzewo połączeń i dwie sesje SSH](https://raw.githubusercontent.com/jacek-nikiel/RemoteFlow/main/docs/screenshots/main.png)
 
-Panel **Struktura Połączeń** po lewej (pokaż/ukryj: **Ctrl+B**, szerokość zmieniasz przeciągając krawędź).
+Panel **Struktura Połączeń** po lewej (pokaż/ukryj: **Ctrl+Shift+B**, szerokość zmieniasz przeciągając krawędź).
 
-- **Foldery (grupy)** mogą być zagnieżdżone i mieć kolory. Przycisk **Nowy Folder** tworzy grupę.
+- **Foldery (grupy)** mogą być zagnieżdżone i mieć kolory. Przycisk **Nowy Folder** tworzy grupę. Folderu nie da się przenieść do jego własnego podfolderu. Usunięcie folderu przenosi jego podfoldery poziom wyżej, a połączenia trafiają do „Połączeń bez folderu”.
 - **Przeciąganie** przenosi połączenia i grupy; upuszczenie na pasek „poziom główny” wyjmuje je z grupy.
 - **Wyszukiwanie** filtruje po nazwie, hoście, adresie IP i tagach.
 - Stan rozwinięcia grup i sortowanie A–Z wybranych grup są zapamiętywane.
@@ -28,9 +28,16 @@ Panel **Struktura Połączeń** po lewej (pokaż/ukryj: **Ctrl+B**, szerokość 
 
 Połącz ze wszystkimi hostami grupy, dodaj połączenie lub podgrupę, sortuj po nazwie (A–Z), edytuj, usuń, rozwiń/zwiń wszystkie grupy.
 
+## Paleta poleceń i szybkie połączenie
+
+**Ctrl+K** (w sesji **Ctrl+Shift+K**, bo tam Ctrl+K należy do powłoki) albo przycisk **Szukaj** w nagłówku otwiera paletę poleceń – zawiera tylko połączenia:
+
+- **Wyszukiwanie połączeń** – wpisz fragment nazwy, hosta, użytkownika, tagu albo folderu; litery mogą być rozrzucone (`wp1` znajdzie *web-prod-01*, `prod db` – bazy w folderze *Production*). **Enter** łączy albo przechodzi do karty, gdy połączenie jest już otwarte (zielona kropka); **Shift+Enter** otwiera kolejną kartę.
+- **Szybkie połączenie** – wpisz adres: `ssh root@10.0.0.15:2222`, `ssh -p 2222 deploy@web1`, `rdp admin@srv01`, `użytkownik@host` albo `[fe80::1]:22` (bez `ssh`/`rdp` używane jest SSH). Enter pyta o użytkownika, sposób logowania (hasło albo agent SSH) i hasło, po czym łączy **bez zapisywania czegokolwiek w sejfie**. Hasło zostaje tylko w pamięci – do zamknięcia ostatniej karty tego połączenia albo zablokowania sejfu hasłem głównym. Klucze hostów i certyfikaty RDP są sprawdzane jak przy zapisanych połączeniach. **Zapisz połączenie w sejfie…** w menu karty otwiera formularz połączenia wypełniony adresem.
+
 ## Poświadczenia współdzielone (profile)
 
-Przycisk **Poświadczenia** w nagłówku otwiera menedżer zapisanych poświadczeń – loginów, haseł, kluczy SSH (z passphrase) i certyfikatów SSH CA używanych przez wiele połączeń.
+Przycisk **Poświadczenia** w nagłówku otwiera menedżer zapisanych poświadczeń – loginów, haseł, kluczy SSH (wklejonych lub jako ścieżka do pliku, z zapisanym hasłem albo pytaniem przy łączeniu), certyfikatów SSH CA i agenta SSH – te same opcje co w formularzu połączenia – używanych przez wiele połączeń.
 
 1. **Dodaj nowe poświadczenie** – nazwa (np. „Root Global”, „Windows Domain Admin”), login, metoda i dane.
 2. W połączeniu (zakładka *Uwierzytelnianie & Klucze*) wybierz je w polu **Współdzielone poświadczenia**.

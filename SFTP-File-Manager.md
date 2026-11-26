@@ -30,12 +30,15 @@ A file is first written to a temporary file next to the target (`.name.rf-part`)
 | **Backspace** | Parent folder |
 | **Ctrl+R** | Refresh the focused pane (both when focus is elsewhere) |
 | **Ctrl+A** | Select all |
+| **F2** | Rename the selected item (in place; **Enter** saves, **Esc** cancels) |
 | **Delete** | Delete the selected items: permanently on the server, to the trash on this computer (folders with contents, after confirmation) |
 | **Esc** | Close the window |
 
 - **Filter** – typing filters the current folder, **Enter** searches subfolders too.
 - **New folder** and **New file** – on both sides (toolbar buttons or the context menu). A new empty file opens straight in the editor; an existing file with that name is never overwritten.
 - **Deleting** – on both sides (trash button, **Delete** or the context menu). On the server permanently; on this computer to the Recycle Bin (Windows) / desktop trash (Linux), where it can be restored. When there is no trash (e.g. a network drive), the program asks before deleting permanently. The home folder and drive roots cannot be deleted.
+- **Rename / move** – **F2** or *Rename (F2)* in the context menu renames in place. *Move to…* moves the selected items to another folder on the same side (type its path); you can also **drag items onto a folder in the same pane**. Nothing is overwritten – an existing name is reported, and a folder cannot be moved into itself. On this computer, moving to another drive is not possible (copy and delete instead).
+- **Permissions (chmod)** – on the server, *Permissions…* in the context menu: read/write/execute for owner, group and others, SUID/SGID/sticky, or the octal value (e.g. `755`). For folders, *Also the contents of folders* applies the change recursively – to files and folders, files only or folders only (e.g. `755` for folders, `644` for files). Symbolic links are skipped. The permissions of a server item are shown in its tooltip (`rwxr-xr-x (755)`).
 - **Directory from the terminal** – the server pane goes to the directory you are in in the SSH terminal (also in a nested shell; nothing is typed into the terminal). Works on Linux servers (`/proc`); on others when the shell reports its directory (OSC 7).
 
 ## File preview and editing

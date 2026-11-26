@@ -42,7 +42,7 @@ Przy pierwszym połączeniu klucz hosta jest zapamiętywany w sejfie (TOFU – *
 - **Kopiowanie:** zaznaczenie + **Ctrl+C** (bez zaznaczenia Ctrl+C wysyła przerwanie do programu), **Ctrl+Shift+C** zawsze kopiuje; **Ctrl+V** wkleja; środkowy przycisk myszy wkleja zaznaczenie; prawy przycisk – menu (kopiuj, wklej, wyczyść ekran).
 - **Bufor historii** – domyślnie 10 000 linii, zmiana w *Ustawienia → Terminal SSH* (100–200 000). Po rozłączeniu nadal możesz przewijać, aby zobaczyć co się działo.
 - **Połącz ponownie:** **F5** / **Ctrl+R** albo przycisk na zakładce.
-- **Przeciągnij pliki** na terminal – zostaną wysłane przez SFTP do katalogu domowego na serwerze.
+- **Przeciągnij pliki lub katalogi** na terminal (albo skopiuj je w menedżerze plików i naciśnij **Ctrl+V** w terminalu) – zostaną wysłane przez SFTP do **bieżącego katalogu powłoki** (do katalogu domowego, jeśli nie da się go odczytać). Wysyłane jest wszystko, także `.git`, `node_modules` czy `target`. Postęp widać na przycisku **Pliki (SFTP)**, przerwać można w oknie SFTP.
 - Przycisk **Pliki (SFTP)** otwiera [menedżer plików](Menedzer-plikow-SFTP), przycisk **Tunele (N)** pokazuje aktywne [przekierowania portów](Tunele-SSH).
 
 ## Algorytmy

@@ -42,7 +42,7 @@ On the first connection the host key is remembered in the vault (TOFU – *trust
 - **Copy:** selection + **Ctrl+C** (without a selection Ctrl+C sends an interrupt to the program), **Ctrl+Shift+C** always copies; **Ctrl+V** pastes; the middle mouse button pastes the selection; right click – menu (copy, paste, clear screen).
 - **History buffer (lines)** – 10,000 lines by default, change it in *Settings → SSH terminal* (100–200,000). After a disconnect you can still scroll back to see what happened.
 - **Reconnect:** **F5** / **Ctrl+R** or the tab button.
-- **Drop files** on the terminal – they are uploaded via SFTP to the home directory on the server.
+- **Drop files or folders** on the terminal (or copy them in the file manager and press **Ctrl+V** in the terminal) – they are uploaded via SFTP to the **current folder of the shell** (the home folder if it cannot be read). Everything is sent, also `.git`, `node_modules` or `target`. The progress is shown on the **Files (SFTP)** button, the SFTP window has the Stop button.
 - The **Files (SFTP)** button opens the [file manager](SFTP-File-Manager), **Tunnels (N)** shows active [port forwards](SSH-Tunnels).
 
 ## Algorithms

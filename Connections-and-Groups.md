@@ -6,9 +6,9 @@
 
 ![Connection tree and two SSH sessions](https://raw.githubusercontent.com/jacek-nikiel/RemoteFlow/main/docs/screenshots/main-en.png)
 
-The **Connection tree** panel on the left (show/hide: **Ctrl+B**, drag its edge to resize).
+The **Connection tree** panel on the left (show/hide: **Ctrl+Shift+B**, drag its edge to resize).
 
-- **Folders (groups)** can be nested and coloured. The **New folder** button creates a group.
+- **Folders (groups)** can be nested and coloured. The **New folder** button creates a group. A folder cannot be moved into its own subfolder. Deleting a folder moves its subfolders one level up; its connections go to "Connections without a folder".
 - **Drag and drop** moves connections and groups; dropping on the "root level" bar takes them out of a group.
 - **Search** filters by name, host, IP address and tags.
 - Expanded groups and A–Z sorting of selected groups are remembered.
@@ -28,9 +28,16 @@ The **Connection tree** panel on the left (show/hide: **Ctrl+B**, drag its edge 
 
 Connect to all hosts in the group, add a connection or subgroup, sort by name (A–Z), edit, delete, expand/collapse all groups.
 
+## Command palette and Quick Connect
+
+**Ctrl+K** (in a session **Ctrl+Shift+K**, because there Ctrl+K belongs to the shell) or the **Search** button in the header opens the command palette – it lists only connections:
+
+- **Find a connection** – type part of the name, host, user, tag or folder; the letters may be scattered (`wp1` finds *web-prod-01*, `prod db` – databases in the *Production* folder). **Enter** connects, or goes to the tab when the connection is already open (green dot); **Shift+Enter** opens another tab.
+- **Quick Connect** – type an address: `ssh root@10.0.0.15:2222`, `ssh -p 2222 deploy@web1`, `rdp admin@srv01`, `user@host` or `[fe80::1]:22` (without `ssh`/`rdp` SSH is used). Enter asks for the user, the login method (password or SSH agent) and the password, then connects **without saving anything in the vault**. The password is kept only in memory – until the last tab of that connection is closed or the vault is locked with the Master Password. Host keys and RDP certificates are checked as for saved connections. **Save the connection in the vault…** in the tab menu opens the connection form filled with the address.
+
 ## Shared credentials (profiles)
 
-The **Credentials** button in the header opens the saved credentials manager – logins, passwords, SSH keys (with passphrase) and SSH CA certificates used by many connections.
+The **Credentials** button in the header opens the saved credentials manager – logins, passwords, SSH keys (pasted or as a file path, with a saved passphrase or asked at connect), SSH CA certificates and the SSH agent – the same options as in the connection form – used by many connections.
 
 1. **Add a new credential** – name (e.g. "Root Global", "Windows Domain Admin"), login, method and data.
 2. In the connection (*Authentication & keys* tab) choose it in **Shared credentials**.

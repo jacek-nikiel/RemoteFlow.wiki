@@ -38,4 +38,4 @@ W [Ustawieniach](Ustawienia) warto:
 - wybrać czas **automatycznej blokady** i blokadę razem z systemem,
 - sprawdzić folder i częstotliwość **kopii zapasowych sejfu**.
 
-Program blokujesz ręcznie przyciskiem kłódki w nagłówku lub **Ctrl+L**.
+Program blokujesz ręcznie przyciskiem kłódki w nagłówku lub **Ctrl+Shift+L**.
