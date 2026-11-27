@@ -46,7 +46,8 @@ If the message lists no algorithms, the cause is different (e.g. the server clos
 |---|---|
 | *The private key is protected with a passphrase – enter the key passphrase* | Enter the passphrase in the connection, or leave it empty and type it when connecting |
 | *Wrong private key passphrase* | Check the passphrase (letter case, keyboard layout) |
-| *Keys in the PuTTY format (.ppk) are not supported* | PuTTYgen → *Conversions → Export OpenSSH key (new format)* |
+| *Wrong PuTTY key (.ppk) passphrase or a damaged file* | Check the key passphrase; or open the key in PuTTYgen and save it again |
+| *Jump host "…": …* | The jump host itself could not connect or log in – connect to it directly to see why |
 | *Cannot read the OpenSSH private key* | The pasted key is incomplete – copy all of it including the `-----BEGIN…` and `-----END…` lines |
 | The server rejects the key | Check that the public key is in `~/.ssh/authorized_keys` on the server and that the user name is correct |
 

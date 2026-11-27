@@ -19,7 +19,7 @@ The **Connection tree** panel on the left (show/hide: **Ctrl+Shift+B**, drag its
 |---|---|
 | Connect | Opens a session (or switches to an open one) |
 | Open in a new tab | Another, independent session of the same connection |
-| Copy login / Copy password to clipboard | Without opening a session |
+| Copy login / Copy password to clipboard | Without opening a session; the password is removed from the clipboard after 30 s |
 | Edit configuration | Connection editor |
 | Clone connection | Copy including credentials and tunnels – after confirmation |
 | Delete connection | After confirmation |
@@ -59,6 +59,7 @@ If a connection uses password login and the password is empty, the program asks:
 
 | Format | Description |
 |---|---|
+| **OpenSSH / PuTTY / WinSCP** | `~/.ssh/config` (Host, HostName, User, Port, IdentityFile, ProxyJump and `ProxyCommand ssh -W`, Local/Remote/DynamicForward, Include; defaults from `Host *`), PuTTY sessions (Windows registry, `~/.putty/sessions` or a .reg file – keys, tunnels) and WinSCP sites (registry, WinSCP.ini or a .reg file – folders, saved passwords, the SSH tunnel as a jump host). *Read …* uses the default location, *Choose …* a file. A list with check boxes: connections already in the vault are marked and not chosen. Jump hosts come along with the connections that use them (existing ones are reused). WinSCP passwords are read in the backend and encrypted with the vault key; with a WinSCP master password they cannot be read. |
 | **mRemoteNG** (`confCons.xml`) | Folders, RDP/SSH connections, ports, descriptions and passwords (AES-GCM, older AES-CBC, fully encrypted files). Passwords are decrypted only in the Rust backend and immediately encrypted with the vault key. |
 | **`.rfvault`** | Encrypted RemoteFlow export (password min. 8 characters). The whole database or selected groups with subgroups and the credential profiles they use; connections without a group can be included separately. |
 | **JSON** | Plain text file for scripts or audits – requires explicit confirmation because it contains passwords in clear text. |

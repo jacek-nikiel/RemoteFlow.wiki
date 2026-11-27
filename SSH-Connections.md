@@ -17,10 +17,19 @@ Connection editor → **Authentication & keys** → **SSH login method**:
 
 **Only the selected method** is used – the program does not try others in turn (servers with a login-attempt limit will not lock the account).
 
+### Security keys (FIDO2 / YubiKey)
+
+Keys of the `sk-ssh-ed25519` / `sk-ecdsa-sha2-nistp256` type (YubiKey, SoloKey, Titan…) work through the **OpenSSH agent** – choose the **SSH agent** login method.
+
+- **Windows 10/11:** start the *OpenSSH Authentication Agent* service, then `ssh-add` the key (`ssh-keygen -t ed25519-sk` creates one; a resident key: `ssh-add -K`). Windows asks for the touch / PIN itself.
+- **Linux:** `ssh-agent` with `ssh-add ~/.ssh/id_ed25519_sk`; `SSH_AUTH_SOCK` must be set for RemoteFlow (it is in a normal desktop session).
+- When connecting the terminal shows *Touch your security key*. A key not touched in time or a wrong PIN gives a clear error.
+- Pageant does not support security keys – use the OpenSSH agent for them (other keys may stay in Pageant).
+
 ### Private keys
 
 - Supported: **OpenSSH** (`-----BEGIN OPENSSH PRIVATE KEY-----`, the default of `ssh-keygen`) – Ed25519, ECDSA, RSA, passphrase-protected too – on Windows and Linux; and classic PEM (RSA).
-- **PuTTY `.ppk` is not supported.** In PuTTYgen: *Conversions → Export OpenSSH key (new format)* and use the result.
+- **PuTTY `.ppk` keys work directly** (formats 2 and 3, RSA, Ed25519, ECDSA, also encrypted – the key passphrase is used). The key is converted to OpenSSH in memory at each connection; the file is not changed. *Save as OpenSSH…* under the key writes a converted copy (with the same passphrase).
 - **File or pasted content?**
   - *Choose a file on disk* – only the path is saved; the file is read on every connection.
   - *Paste the key* / *Load from file…* – the content goes into the encrypted vault (works on another computer with the same vault, too).
@@ -31,6 +40,15 @@ Connection editor → **Authentication & keys** → **SSH login method**:
 The certificate (e.g. `id_ed25519-cert.pub`) can be a file or pasted. The file option suits **short-lived certificates** (Vault, step-ca, Teleport): a renewed file is used automatically.
 
 Order when data is in several places: connection file → connection content → credential profile file → profile content.
+
+## Jump host (ProxyJump)
+
+*Jump host* in the *General* tab: the connection goes through another **saved SSH connection** (a bastion), like `ssh -J`. The bastion logs in with its own credentials (password, key, agent) and opens a channel to the target; the target's host key is checked as usual. Under the field you see the route, e.g. *this computer → bastion → db01*. The field has a search box (name, address, user, folder, tags); arrows and Enter pick, Esc closes the list.
+
+- A jump host can have its own jump host (chain); a connection cannot be its own jump host and a loop is refused when saving.
+- The terminal, the SFTP window and the SSH tunnels of the connection all go through the jump host – and RDP connections can use one too (see [RDP connections](RDP-Connections#through-a-jump-host-ssh)).
+- Errors say which hop failed (*Jump host "bastion": …*). The bastion must allow TCP forwarding (`AllowTcpForwarding yes`, the OpenSSH default).
+- When a connection used as a jump host is deleted, the connections that used it connect directly.
 
 ## Server verification (TOFU)
 

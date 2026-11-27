@@ -46,7 +46,8 @@ Jeśli komunikat nie wymienia algorytmów, przyczyna jest inna (np. serwer zamkn
 |---|---|
 | *Klucz prywatny jest chroniony hasłem – podaj hasło klucza* | Wpisz passphrase w połączeniu albo zostaw puste i podaj przy połączeniu |
 | *Nieprawidłowe hasło klucza prywatnego* | Sprawdź passphrase (wielkość liter, układ klawiatury) |
-| *Klucz w formacie PuTTY (.ppk) nie jest obsługiwany* | PuTTYgen → *Conversions → Export OpenSSH key (new format)* |
+| *Nieprawidłowe hasło klucza PuTTY (.ppk) albo uszkodzony plik* | Sprawdź hasło klucza; albo otwórz klucz w PuTTYgen i zapisz go ponownie |
+| *Serwer pośredniczący (jump host) „…”: …* | Sam serwer pośredniczący nie połączył się lub nie zalogował – połącz się z nim bezpośrednio, aby zobaczyć przyczynę |
 | *Nie można odczytać klucza prywatnego OpenSSH* | Klucz wklejony niekompletnie – skopiuj całość razem z liniami `-----BEGIN…` i `-----END…` |
 | Serwer odrzuca klucz | Sprawdź, czy klucz publiczny jest w `~/.ssh/authorized_keys` na serwerze i czy nazwa użytkownika jest poprawna |
 

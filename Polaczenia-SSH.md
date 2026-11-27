@@ -17,10 +17,19 @@ W oknie połączenia → **Uwierzytelnianie & Klucze** → **Metoda logowania SS
 
 Używana jest **tylko wybrana metoda** – program nie próbuje po kolei innych (serwery z limitem prób nie zablokują konta).
 
+### Klucze bezpieczeństwa (FIDO2 / YubiKey)
+
+Klucze typu `sk-ssh-ed25519` / `sk-ecdsa-sha2-nistp256` (YubiKey, SoloKey, Titan…) działają przez **agenta OpenSSH** – wybierz metodę logowania **Agent SSH**.
+
+- **Windows 10/11:** uruchom usługę *OpenSSH Authentication Agent*, potem dodaj klucz `ssh-add` (`ssh-keygen -t ed25519-sk` tworzy klucz; klucz rezydentny: `ssh-add -K`). O dotknięcie / PIN pyta sam Windows.
+- **Linux:** `ssh-agent` i `ssh-add ~/.ssh/id_ed25519_sk`; RemoteFlow musi mieć ustawione `SSH_AUTH_SOCK` (w zwykłej sesji pulpitu jest).
+- Przy łączeniu terminal pokazuje *Dotknij klucza bezpieczeństwa*. Brak dotknięcia w czasie albo zły PIN dają czytelny błąd.
+- Pageant nie obsługuje kluczy bezpieczeństwa – dla nich użyj agenta OpenSSH (pozostałe klucze mogą zostać w Pageant).
+
 ### Klucze prywatne
 
 - Obsługiwane: **OpenSSH** (`-----BEGIN OPENSSH PRIVATE KEY-----`, domyślny format `ssh-keygen`) – Ed25519, ECDSA, RSA, także chronione hasłem – na Windows i Linuksie; oraz klasyczny PEM (RSA).
-- **PuTTY `.ppk` nie jest obsługiwany.** W PuTTYgen: *Conversions → Export OpenSSH key (new format)* i użyj wyniku.
+- **Klucze PuTTY `.ppk` działają bezpośrednio** (format 2 i 3, RSA, Ed25519, ECDSA, także zaszyfrowane – używane jest hasło klucza). Klucz jest konwertowany do OpenSSH w pamięci przy każdym połączeniu; plik nie jest zmieniany. *Zapisz jako OpenSSH…* pod kluczem zapisuje skonwertowaną kopię (z tym samym hasłem).
 - **Plik czy wklejona treść?**
   - *Wskaż plik z dysku* – zapisywana jest tylko ścieżka, plik jest czytany przy każdym połączeniu.
   - *Wklej treść klucza* / *Załaduj z pliku…* – treść trafia do zaszyfrowanego sejfu (działa też na innym komputerze z tym samym sejfem).
@@ -31,6 +40,15 @@ Używana jest **tylko wybrana metoda** – program nie próbuje po kolei innych 
 Certyfikat (np. `id_ed25519-cert.pub`) możesz wskazać jako plik albo wkleić. Wariant z plikiem jest wygodny przy **krótkoterminowych certyfikatach** (Vault, step-ca, Teleport): odnowiony plik jest używany automatycznie.
 
 Kolejność, gdy dane są w kilku miejscach: plik w połączeniu → treść w połączeniu → plik w profilu poświadczeń → treść w profilu.
+
+## Serwer pośredniczący (jump host, ProxyJump)
+
+Pole *Serwer pośredniczący (jump host)* w zakładce *Ogólne*: połączenie idzie przez inne **zapisane połączenie SSH** (bastion), jak `ssh -J`. Bastion loguje się swoimi danymi (hasło, klucz, agent) i otwiera kanał do celu; klucz hosta celu jest sprawdzany jak zwykle. Pod polem widać drogę, np. *ten komputer → bastion → db01*. Pole ma wyszukiwarkę (nazwa, adres, użytkownik, folder, tagi); strzałki i Enter wybierają, Esc zamyka listę.
+
+- Serwer pośredniczący może mieć własny serwer pośredniczący (łańcuch); połączenie nie może być własnym serwerem pośredniczącym, a pętla jest odrzucana przy zapisie.
+- Terminal, okno SFTP i tunele SSH połączenia idą przez serwer pośredniczący – mogą go używać także połączenia RDP (zob. [Połączenia RDP](Polaczenia-RDP#przez-serwer-pośredniczący-ssh)).
+- Błędy mówią, na którym etapie coś się nie udało (*Serwer pośredniczący „bastion”: …*). Bastion musi pozwalać na przekierowanie TCP (`AllowTcpForwarding yes`, domyślnie w OpenSSH).
+- Po usunięciu połączenia używanego jako serwer pośredniczący połączenia, które go używały, łączą się bezpośrednio.
 
 ## Weryfikacja serwera (TOFU)
 

@@ -41,6 +41,14 @@ The same works in the built-in client, FreeRDP and mstsc. On a login error the p
 **Display scaling (4K, 150–200%):** in the *Fit to window (Auto)* resolution mode the remote desktop gets the full screen resolution and the server gets your scaling factor – text has the usual size but is sharp, as in the Microsoft client. On a weak connection choose a fixed, lower resolution from the list. Fixed resolutions from the list are not affected. Older servers without Display Control (before Windows 8.1 / Server 2012 R2) get the full resolution, but no scaling – text is then smaller.
 - **Performance statistics** – data rate, screen updates, drawing time, load.
 
+## Through a jump host (SSH)
+
+*Jump host* in the *General* tab works for RDP too: the remote desktop goes through a saved SSH connection (a bastion) – e.g. a Windows server reachable only from inside the network.
+
+- The embedded client connects through the bastion's SSH channel directly (no local port is opened).
+- FreeRDP and mstsc connect to a local port on 127.0.0.1 that leads through the bastion; it is closed when the session ends.
+- The server certificate is still checked for the real server address. The bastion must allow TCP forwarding (`AllowTcpForwarding yes`).
+
 ## Certificates
 
 The server certificate is remembered on the first connection (shared by the built-in client and FreeRDP). When it changes, the old and new SHA-256 fingerprints are shown – confirm the change with the administrator before accepting. Older servers (e.g. Windows Server 2012) are handled by automatically falling back to the system TLS stack (Schannel / OpenSSL).

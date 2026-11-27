@@ -41,6 +41,14 @@ To samo działa we wbudowanym kliencie, FreeRDP i mstsc. Przy błędzie logowani
 **Skalowanie ekranu (4K, 150–200%):** w trybie rozdzielczości *Dopasuj do okna (Auto)* pulpit zdalny ma pełną rozdzielczość ekranu, a serwer dostaje Twój współczynnik skalowania – tekst ma zwykłą wielkość, ale jest ostry, jak w kliencie Microsoft. Przy słabym łączu wybierz z listy stałą, niższą rozdzielczość. Stałe rozdzielczości z listy bez zmian. Starsze serwery bez Display Control (przed Windows 8.1 / Server 2012 R2) dostają pełną rozdzielczość, ale bez skalowania – tekst jest wtedy mniejszy.
 - **Statystyki wydajności** – przepustowość, aktualizacje ekranu, czas rysowania, obciążenie.
 
+## Przez serwer pośredniczący (SSH)
+
+Pole *Serwer pośredniczący (jump host)* w zakładce *Ogólne* działa też dla RDP: pulpit zdalny idzie przez zapisane połączenie SSH (bastion) – np. do serwera Windows dostępnego tylko z sieci wewnętrznej.
+
+- Wbudowany klient łączy się bezpośrednio przez kanał SSH bastionu (żaden port lokalny nie jest otwierany).
+- FreeRDP i mstsc łączą się z lokalnym portem na 127.0.0.1, który prowadzi przez bastion; jest zamykany po zakończeniu sesji.
+- Certyfikat serwera jest dalej sprawdzany dla prawdziwego adresu serwera. Bastion musi pozwalać na przekierowanie TCP (`AllowTcpForwarding yes`).
+
 ## Certyfikaty
 
 Certyfikat serwera jest zapamiętywany przy pierwszym połączeniu (wspólnie dla klienta wbudowanego i FreeRDP). Gdy się zmieni, program pokazuje stary i nowy odcisk SHA-256 – potwierdź zmianę u administratora przed akceptacją. Starsze serwery (np. Windows Server 2012) obsługiwane są przez automatyczne przejście na systemowy stos TLS (Schannel / OpenSSL).

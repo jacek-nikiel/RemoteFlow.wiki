@@ -19,7 +19,7 @@ Panel **Struktura Połączeń** po lewej (pokaż/ukryj: **Ctrl+Shift+B**, szerok
 |---|---|
 | Połącz | Otwiera sesję (albo przełącza na już otwartą) |
 | Otwórz w nowej karcie | Kolejna, niezależna sesja tego samego połączenia |
-| Kopiuj login / Kopiuj hasło do schowka | Bez otwierania sesji |
+| Kopiuj login / Kopiuj hasło do schowka | Bez otwierania sesji; hasło znika ze schowka po 30 s |
 | Edytuj konfigurację | Okno edycji połączenia |
 | Klonuj połączenie | Kopia z danymi logowania i tunelami – po potwierdzeniu |
 | Usuń połączenie | Po potwierdzeniu |
@@ -59,6 +59,7 @@ Zakładka **Tagi & Notatki**: tagi rozdzielane przecinkami (np. `web, staging, d
 
 | Format | Opis |
 |---|---|
+| **OpenSSH / PuTTY / WinSCP** | `~/.ssh/config` (Host, HostName, User, Port, IdentityFile, ProxyJump i `ProxyCommand ssh -W`, Local/Remote/DynamicForward, Include; ustawienia z `Host *`), sesje PuTTY (rejestr Windows, `~/.putty/sessions` albo plik .reg – klucze, tunele) i witryny WinSCP (rejestr, WinSCP.ini albo plik .reg – foldery, zapisane hasła, tunel SSH jako serwer pośredniczący). *Wczytaj …* używa domyślnego miejsca, *Wskaż …* – pliku. Lista z polami wyboru: połączenia już obecne w sejfie są oznaczone i niezaznaczone. Serwery pośredniczące są dodawane razem z połączeniami, które ich używają (istniejące są używane ponownie). Hasła WinSCP są odczytywane w backendzie i szyfrowane kluczem sejfu; przy haśle głównym WinSCP nie da się ich odczytać. |
 | **mRemoteNG** (`confCons.xml`) | Foldery, połączenia RDP/SSH, porty, opisy i hasła (AES-GCM, starszy AES-CBC, pliki w pełni zaszyfrowane). Hasła są odszyfrowywane tylko w backendzie Rust i od razu szyfrowane kluczem sejfu. |
 | **`.rfvault`** | Zaszyfrowany eksport RemoteFlow (hasło min. 8 znaków). Cała baza albo wybrane grupy z podgrupami i używanymi profilami poświadczeń; połączenia bez grupy można dołączyć osobno. |
 | **JSON** | Jawny plik tekstowy do skryptów lub audytu – wymaga wyraźnego potwierdzenia, bo zawiera hasła otwartym tekstem. |
