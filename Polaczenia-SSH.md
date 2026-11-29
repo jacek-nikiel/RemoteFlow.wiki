@@ -19,7 +19,16 @@ Używana jest **tylko wybrana metoda** – program nie próbuje po kolei innych 
 
 ### Klucze bezpieczeństwa (FIDO2 / YubiKey)
 
-Klucze typu `sk-ssh-ed25519` / `sk-ecdsa-sha2-nistp256` (YubiKey, SoloKey, Titan…) działają przez **agenta OpenSSH** – wybierz metodę logowania **Agent SSH**.
+Klucze typu `sk-ssh-ed25519` / `sk-ecdsa-sha2-nistp256` (YubiKey, SoloKey, Titan…) działają na dwa sposoby.
+
+**Bezpośrednio z pliku klucza** – metoda logowania **Klucz prywatny** z plikiem utworzonym przez `ssh-keygen -t ed25519-sk` (plik zawiera tylko uchwyt klucza, podpisuje klucz bezpieczeństwa):
+
+- **Windows 10 (1903+) / 11:** przez systemowe WebAuthn – okno *Zabezpieczenia Windows* pyta o PIN i dotknięcie. Nie są potrzebne uprawnienia administratora ani agent.
+- **Linux:** przez USB (CTAP2; także starsze klucze tylko U2F). Terminal pokazuje *Dotknij klucza bezpieczeństwa*; gdy klucz wymaga weryfikacji (`ssh-keygen -O verify-required` albo klucz ustawiony, by zawsze pytał), RemoteFlow pyta w okienku o **PIN** – trafia on prosto do klucza i nie jest zapisywany. Przy błędnym PIN-ie widać liczbę pozostałych prób. Program potrzebuje dostępu do `/dev/hidraw*`: aktualne dystrybucje z systemd dają go zalogowanemu użytkownikowi; w innym razie zainstaluj reguły udev z `libfido2`.
+- Kilka podłączonych kluczy: ten, który zawiera klucz SSH, jest znajdowany bez dotykania.
+- Hasło na samym pliku klucza działa jak przy innych kluczach.
+
+**Przez agenta OpenSSH** – wybierz metodę logowania **Agent SSH**:
 
 - **Windows 10/11:** uruchom usługę *OpenSSH Authentication Agent*, potem dodaj klucz `ssh-add` (`ssh-keygen -t ed25519-sk` tworzy klucz; klucz rezydentny: `ssh-add -K`). O dotknięcie / PIN pyta sam Windows.
 - **Linux:** `ssh-agent` i `ssh-add ~/.ssh/id_ed25519_sk`; RemoteFlow musi mieć ustawione `SSH_AUTH_SOCK` (w zwykłej sesji pulpitu jest).

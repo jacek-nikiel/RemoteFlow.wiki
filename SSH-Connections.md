@@ -19,7 +19,16 @@ Connection editor → **Authentication & keys** → **SSH login method**:
 
 ### Security keys (FIDO2 / YubiKey)
 
-Keys of the `sk-ssh-ed25519` / `sk-ecdsa-sha2-nistp256` type (YubiKey, SoloKey, Titan…) work through the **OpenSSH agent** – choose the **SSH agent** login method.
+Keys of the `sk-ssh-ed25519` / `sk-ecdsa-sha2-nistp256` type (YubiKey, SoloKey, Titan…) work in two ways.
+
+**Directly from the key file** – the **Private key** login method with the file made by `ssh-keygen -t ed25519-sk` (the file holds only a key handle, the security key signs):
+
+- **Windows 10 (1903+) / 11:** through the system WebAuthn API – the *Windows Security* window asks for the PIN and the touch. No administrator rights and no agent are needed.
+- **Linux:** over USB (CTAP2; older U2F-only keys too). The terminal shows *Touch your security key*; when the key requires verification (`ssh-keygen -O verify-required`, or a key set to always ask) RemoteFlow asks for the **PIN** in a window – it goes straight to the key and is not stored. A wrong PIN shows the attempts left. The program needs access to `/dev/hidraw*`: current systemd distributions give it to the logged-in user; otherwise install the udev rules of `libfido2`.
+- Several keys plugged in: the one that holds the SSH key is found without a touch.
+- A passphrase on the key file itself works as with other keys.
+
+**Through the OpenSSH agent** – choose the **SSH agent** login method:
 
 - **Windows 10/11:** start the *OpenSSH Authentication Agent* service, then `ssh-add` the key (`ssh-keygen -t ed25519-sk` creates one; a resident key: `ssh-add -K`). Windows asks for the touch / PIN itself.
 - **Linux:** `ssh-agent` with `ssh-add ~/.ssh/id_ed25519_sk`; `SSH_AUTH_SOCK` must be set for RemoteFlow (it is in a normal desktop session).
