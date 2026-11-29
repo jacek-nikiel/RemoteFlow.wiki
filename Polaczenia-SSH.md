@@ -25,7 +25,9 @@ Klucze typu `sk-ssh-ed25519` / `sk-ecdsa-sha2-nistp256` (YubiKey, SoloKey, Titan
 
 - **Windows 10 (1903+) / 11:** przez systemowe WebAuthn – okno *Zabezpieczenia Windows* pyta o PIN i dotknięcie. Nie są potrzebne uprawnienia administratora ani agent.
 - **Linux:** przez USB (CTAP2; także starsze klucze tylko U2F). Terminal pokazuje *Dotknij klucza bezpieczeństwa*; gdy klucz wymaga weryfikacji (`ssh-keygen -O verify-required` albo klucz ustawiony, by zawsze pytał), RemoteFlow pyta w okienku o **PIN** – trafia on prosto do klucza i nie jest zapisywany. Przy błędnym PIN-ie widać liczbę pozostałych prób. Program potrzebuje dostępu do `/dev/hidraw*`: aktualne dystrybucje z systemd dają go zalogowanemu użytkownikowi; w innym razie zainstaluj reguły udev z `libfido2`.
-- Kilka podłączonych kluczy: ten, który zawiera klucz SSH, jest znajdowany bez dotykania.
+- Kilka podłączonych kluczy: ten, który zawiera klucz SSH, jest znajdowany bez dotykania. Okno PIN-u podaje nazwę klucza.
+- Kilka kart logujących się jednym kluczem jest obsługiwanych po kolei; limit czasu logowania zatrzymuje się, gdy RemoteFlow czeka na dotknięcie lub PIN. Okno SFTP i RDP przez serwer pośredniczący pokazują *Dotknij klucza bezpieczeństwa* jako komunikat.
+- Klucze z czytnikiem linii papilarnych: gdy odcisk zawiedzie, RemoteFlow pyta o PIN. Klucze CTAP 2.1 (protokół PIN 2) też działają.
 - Hasło na samym pliku klucza działa jak przy innych kluczach.
 
 **Przez agenta OpenSSH** – wybierz metodę logowania **Agent SSH**:

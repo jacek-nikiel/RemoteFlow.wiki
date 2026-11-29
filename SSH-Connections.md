@@ -25,7 +25,9 @@ Keys of the `sk-ssh-ed25519` / `sk-ecdsa-sha2-nistp256` type (YubiKey, SoloKey, 
 
 - **Windows 10 (1903+) / 11:** through the system WebAuthn API – the *Windows Security* window asks for the PIN and the touch. No administrator rights and no agent are needed.
 - **Linux:** over USB (CTAP2; older U2F-only keys too). The terminal shows *Touch your security key*; when the key requires verification (`ssh-keygen -O verify-required`, or a key set to always ask) RemoteFlow asks for the **PIN** in a window – it goes straight to the key and is not stored. A wrong PIN shows the attempts left. The program needs access to `/dev/hidraw*`: current systemd distributions give it to the logged-in user; otherwise install the udev rules of `libfido2`.
-- Several keys plugged in: the one that holds the SSH key is found without a touch.
+- Several keys plugged in: the one that holds the SSH key is found without a touch. The PIN window names the key.
+- Several tabs logging in with one key are served one after another; the login time limit pauses while RemoteFlow waits for the touch or the PIN. The SFTP window and RDP through a jump host show *Touch your security key* as a notice.
+- Keys with a fingerprint reader: when the fingerprint fails, RemoteFlow asks for the PIN. CTAP 2.1 keys (PIN protocol 2) work too.
 - A passphrase on the key file itself works as with other keys.
 
 **Through the OpenSSH agent** – choose the **SSH agent** login method:
