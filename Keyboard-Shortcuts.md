@@ -75,6 +75,7 @@ In an SSH terminal or an RDP picture, Ctrl+L, Ctrl+B, Ctrl+K, Ctrl+R and F5 go t
 |---|---|
 | **↑ ↓** | Select a session |
 | **Enter** | Switch |
+| **Delete** | Close the selected session (on its row) |
 | **Esc** | Close the list |
 
 ## RDP

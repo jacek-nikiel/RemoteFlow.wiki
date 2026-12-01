@@ -18,7 +18,7 @@ Ikona koła zębatego w nagłówku. Zmiany wyglądu działają od razu; pozosta�
 | **Szybka blokada kodem PIN** | Ustawienie / zmiana PIN-u (4–12 cyfr) |
 | **Reguły automatycznej blokady** | Czas bezczynności; blokada po zablokowaniu systemu |
 | **Kopie zapasowe sejfu** | Częstotliwość, liczba kopii, folder, utworzenie kopii teraz, przywracanie |
-| **Zaufane hosty** | Zapamiętane klucze SSH i certyfikaty RDP – **Zapomnij ten serwer** |
+| **Zaufane hosty** | Zapamiętane klucze SSH i certyfikaty RDP – wyszukiwarka (host, port, SSH / RDP, odcisk), **Zapomnij ten serwer** |
 
 Sekcja informacyjna pokazuje położenie pliku sejfu oraz użyte algorytmy (Argon2id, AES-256-GCM).
 

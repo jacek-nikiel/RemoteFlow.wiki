@@ -7,7 +7,7 @@
 Każda sesja ma zakładkę z ikoną stanu (łączenie / połączono / rozłączono).
 
 - **Zmiana kolejności:** przeciągnij zakładkę albo użyj menu zakładki (**Przenieś na początek / na koniec / w lewo / w prawo**). **Połączenie nie jest przerywane** – terminal i sesja RDP działają dalej.
-- Przy wielu zakładkach pojawiają się strzałki przewijania i **lista otwartych sesji** z wyszukiwarką (grupa, host, stan) – nawigacja strzałkami i Enter.
+- Przy wielu zakładkach pojawiają się strzałki przewijania i **lista otwartych sesji** z wyszukiwarką (grupa, host, stan) – nawigacja strzałkami i Enter; **×** przy sesji (albo **Delete** na zaznaczonym wierszu) zamyka ją.
 
 ### Menu zakładki (prawy przycisk)
 

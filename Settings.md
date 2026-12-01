@@ -18,7 +18,7 @@ Gear icon in the header. Appearance changes apply immediately; save the rest wit
 | **Quick unlock with a PIN** | Set / change the PIN (4–12 digits) |
 | **Automatic lock rules** | Idle time; lock when the operating system locks |
 | **Vault backups** | Frequency, number of copies, folder, create a backup now, restore |
-| **Trusted hosts** | Remembered SSH keys and RDP certificates – **Forget this server** |
+| **Trusted hosts** | Remembered SSH keys and RDP certificates – search (host, port, SSH / RDP, fingerprint), **Forget this server** |
 
 An information section shows the vault file location and the algorithms used (Argon2id, AES-256-GCM).
 

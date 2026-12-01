@@ -75,6 +75,7 @@ W terminalu SSH i w obrazie RDP klawisze Ctrl+L, Ctrl+B, Ctrl+K, Ctrl+R i F5 tra
 |---|---|
 | **↑ ↓** | Wybór sesji |
 | **Enter** | Przełącz |
+| **Delete** | Zamknij zaznaczoną sesję (na jej wierszu) |
 | **Esc** | Zamknij listę |
 
 ## RDP

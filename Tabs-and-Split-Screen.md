@@ -7,7 +7,7 @@
 Every session has a tab with a state icon (connecting / connected / disconnected).
 
 - **Reorder:** drag the tab or use the tab menu (**Move to the beginning / to the end / left / right**). **The connection is not interrupted** – the terminal and RDP session keep running.
-- With many tabs, scroll arrows and a **list of open sessions** with search (group, host, state) appear – navigate with the arrow keys and Enter.
+- With many tabs, scroll arrows and a **list of open sessions** with search (group, host, state) appear – navigate with the arrow keys and Enter; **×** next to a session (or **Delete** on a selected row) closes it.
 
 ### Tab menu (right click)
 
