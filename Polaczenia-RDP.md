@@ -30,6 +30,7 @@ To samo działa we wbudowanym kliencie, FreeRDP i mstsc. Przy błędzie logowani
 - Tekst w obie strony.
 - **Windows:** pliki skopiowane w sesji można wkleić w Eksploratorze (i odwrotnie).
 - **Linux:** pliki są wymieniane przez folder wymiany (w sesji FreeRDP widoczny jako dysk `\\tsclient\RemoteFlow`). Panel **Pliki i Schowek** pozwala wysłać pliki/katalogi do Windows, pobrać skopiowane w Windows i otworzyć folder wymiany.
+- Pliki skopiowane na komputerze trafiają do schowka sesji (klient wbudowany) dopiero po połączeniu, w tle – nie opóźniają nawiązania połączenia. Przy większych plikach postęp widać na pasku narzędzi.
 - **Dyski lokalne i katalog domowy nigdy nie są udostępniane serwerowi.**
 
 ## Narzędzia w sesji

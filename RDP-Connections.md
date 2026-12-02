@@ -30,6 +30,7 @@ The same works in the built-in client, FreeRDP and mstsc. On a login error the p
 - Text in both directions.
 - **Windows:** files copied in the session can be pasted in Explorer (and the other way round).
 - **Linux:** files are exchanged through the exchange folder (in a FreeRDP session visible as the drive `\\tsclient\RemoteFlow`). The **Files & clipboard** panel uploads files/folders to Windows, downloads files copied in Windows and opens the exchange folder.
+- Files copied on the computer go to the session's clipboard (built-in client) only after it connects, in the background – they do not delay the connection. For larger files the toolbar shows progress.
 - **Local drives and the home folder are never shared with the server.**
 
 ## In-session tools
