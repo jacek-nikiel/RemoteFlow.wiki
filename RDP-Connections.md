@@ -50,6 +50,18 @@ The same works in the built-in client, FreeRDP and mstsc. On a login error the p
 - FreeRDP and mstsc connect to a local port on 127.0.0.1 that leads through the bastion; it is closed when the session ends.
 - The server certificate is still checked for the real server address. The bastion must allow TCP forwarding (`AllowTcpForwarding yes`).
 
+## Through an RD Gateway (Remote Desktop Gateway)
+
+For servers reachable only through a Remote Desktop Gateway: **Edit connection → RDP settings → Connect through an RD Gateway**.
+
+- **Gateway address** – a host name or IP address, optionally with a port (default 443), e.g. `gateway.example.com` or `gateway.example.com:8443`. The destination server stays on the **General** tab.
+- **Same credentials as for the RDP server** or **separate gateway credentials** (user, optional domain, password – stored encrypted in the vault).
+- The session opens in the system client, because the built-in client does not support RD Gateways:
+  - **Windows:** `mstsc` – it asks for the gateway credentials itself (with "same credentials" you enter them once),
+  - **Linux:** FreeRDP 2 or 3 in its own window or inside the app window (Settings → RDP client); the passwords go to FreeRDP through a pipe, not on the command line.
+- Unticking the option goes back to a direct connection (the gateway settings are kept).
+- An SSH jump host is not used together with a gateway. The gateway and server certificates are then checked by the system client (FreeRDP remembers them on the first connection).
+
 ## Certificates
 
 The server certificate is remembered on the first connection (shared by the built-in client and FreeRDP). When it changes, the old and new SHA-256 fingerprints are shown – confirm the change with the administrator before accepting. Older servers (e.g. Windows Server 2012) are handled by automatically falling back to the system TLS stack (Schannel / OpenSSL).

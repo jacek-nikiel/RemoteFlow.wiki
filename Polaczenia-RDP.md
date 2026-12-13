@@ -50,6 +50,18 @@ Pole *Serwer pośredniczący (jump host)* w zakładce *Ogólne* działa też dla
 - FreeRDP i mstsc łączą się z lokalnym portem na 127.0.0.1, który prowadzi przez bastion; jest zamykany po zakończeniu sesji.
 - Certyfikat serwera jest dalej sprawdzany dla prawdziwego adresu serwera. Bastion musi pozwalać na przekierowanie TCP (`AllowTcpForwarding yes`).
 
+## Przez bramę RD (Remote Desktop Gateway)
+
+Dla serwerów dostępnych tylko przez bramę usług pulpitu zdalnego: **Edytuj połączenie → Ustawienia RDP → Połącz przez bramę RD**.
+
+- **Adres bramy** – nazwa hosta lub adres IP, opcjonalnie z portem (domyślnie 443), np. `brama.firma.pl` albo `brama.firma.pl:8443`. Adres serwera docelowego zostaje w zakładce **Ogólne**.
+- **Te same poświadczenia co do serwera RDP** albo **osobne poświadczenia bramy** (użytkownik, opcjonalnie domena, hasło – zapisywane zaszyfrowane w sejfie).
+- Sesja otwiera się w kliencie systemowym, bo wbudowany klient nie obsługuje bram RD:
+  - **Windows:** `mstsc` – o poświadczenia bramy pyta sam (przy „tych samych” podajesz je raz),
+  - **Linux:** FreeRDP 2 lub 3 w osobnym oknie albo w oknie aplikacji (Ustawienia → Klient RDP); hasła trafiają do FreeRDP przez potok, nie w wierszu poleceń.
+- Odznaczenie opcji wraca do połączenia bezpośredniego (ustawienia bramy zostają zapamiętane).
+- Serwer pośredniczący SSH nie jest używany razem z bramą. Certyfikaty bramy i serwera sprawdza wtedy klient systemowy (FreeRDP zapamiętuje je przy pierwszym połączeniu).
+
 ## Certyfikaty
 
 Certyfikat serwera jest zapamiętywany przy pierwszym połączeniu (wspólnie dla klienta wbudowanego i FreeRDP). Gdy się zmieni, program pokazuje stary i nowy odcisk SHA-256 – potwierdź zmianę u administratora przed akceptacją. Starsze serwery (np. Windows Server 2012) obsługiwane są przez automatyczne przejście na systemowy stos TLS (Schannel / OpenSSL).
