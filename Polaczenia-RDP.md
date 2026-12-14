@@ -20,7 +20,7 @@ To samo działa we wbudowanym kliencie, FreeRDP i mstsc. Przy błędzie logowani
 
 ## Ustawienia RDP połączenia
 
-- **Rozdzielczość** (szerokość/wysokość w pikselach),
+- **Rozdzielczość** – **Dopasuj do okna (Auto)**: pulpit ma rozmiar zakładki (na ekranach o dużej gęstości w pełnej rozdzielczości ekranu); **Stała rozdzielczość**: pulpit ma podaną szerokość × wysokość, a obraz jest skalowany do okna (wbudowany klient, FreeRDP w oknie aplikacji, mstsc). Inną rozdzielczość można wybrać w trakcie sesji w pasku sesji,
 - **Przesyłanie dźwięku** z pulpitu zdalnego,
 - **Synchronizacja schowka** – wyłączenie dotyczy wszystkich klientów (wbudowanego, FreeRDP, mstsc),
 - **Folder wymiany plików** (zakładka *Ogólne*) – lokalny folder na pliki wymieniane z sesją; puste = folder domyślny.

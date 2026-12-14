@@ -20,7 +20,7 @@ The same works in the built-in client, FreeRDP and mstsc. On a login error the p
 
 ## Connection RDP settings
 
-- **Resolution** (width/height in pixels),
+- **Resolution** – **Fit to window (Auto)**: the desktop has the size of the tab (on high-density screens at the full screen resolution); **Fixed resolution**: the desktop has the given width × height and the picture is scaled to the window (built-in client, FreeRDP inside the app window, mstsc). Another resolution can be chosen during the session in the session bar,
 - **Play sound from the remote desktop**,
 - **Clipboard synchronisation** – switching it off applies to all clients (built-in, FreeRDP, mstsc),
 - **File exchange folder** (*General* tab) – local folder for files exchanged with the session; empty = default folder.
