@@ -10,7 +10,7 @@ Connection editor → **Authentication & keys** → **SSH login method**:
 
 | Method | What you provide |
 |---|---|
-| **Password** | Password saved in the vault (empty – the program asks when connecting) |
+| **Password** | Password saved in the vault (empty – the program asks when connecting). Also works with servers that allow only *keyboard-interactive*: the password answers the server's single password prompt (not one-time codes). |
 | **Private key** | Key file or pasted content + optional key passphrase |
 | **Certificate** | Private key + SSH CA certificate (`…-cert.pub`), each as a file or pasted |
 | **SSH agent** | Nothing – keys from `ssh-agent`, Pageant or the KeePassXC / 1Password agent |
@@ -68,7 +68,7 @@ On the first connection the host key is remembered in the vault (TOFU – *trust
 ## Terminal
 
 - xterm.js with the full 16-colour palette – `mc`, `htop`, `vim` display correctly.
-- **Copy:** selection + **Ctrl+C** (without a selection Ctrl+C sends an interrupt to the program), **Ctrl+Shift+C** always copies; **Ctrl+V** pastes; the middle mouse button pastes the selection; right click – menu (copy, paste, clear screen).
+- **Copy:** selection + **Ctrl+C** (without a selection Ctrl+C sends an interrupt to the program), **Ctrl+Shift+C** always copies; **Ctrl+V** pastes; the middle mouse button pastes the selection; right click – menu (copy, paste, clear screen); with *Settings → Colour theme → Right mouse button in the SSH terminal → Copy / paste* the right click copies the selection or, without one, pastes (like PuTTY), and Ctrl/Alt + right click opens the menu. When a program uses the mouse (mc, vim, tmux) the click goes to it – with Shift it copies or pastes.
 - **History buffer (lines)** – 10,000 lines by default, change it in *Settings → SSH terminal* (100–200,000). After a disconnect you can still scroll back to see what happened.
 - **Reconnect:** **F5** / **Ctrl+R** or the tab button.
 - **Drop files or folders** on the terminal (or copy them in the file manager and press **Ctrl+V** in the terminal) – they are uploaded via SFTP to the **current folder of the shell** (the home folder if it cannot be read). Everything is sent, also `.git`, `node_modules` or `target`. The progress is shown on the **Files (SFTP)** button, the SFTP window has the Stop button.

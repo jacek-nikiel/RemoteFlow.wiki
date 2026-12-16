@@ -10,7 +10,7 @@ W oknie połączenia → **Uwierzytelnianie & Klucze** → **Metoda logowania SS
 
 | Metoda | Co podajesz |
 |---|---|
-| **Hasło** | Hasło zapisane w sejfie (puste – program zapyta przy połączeniu) |
+| **Hasło** | Hasło zapisane w sejfie (puste – program zapyta przy połączeniu). Działa też z serwerami, które dopuszczają tylko *keyboard-interactive*: hasło jest odpowiedzią na jedno pytanie serwera o hasło (nie na kody jednorazowe). |
 | **Klucz prywatny** | Plik klucza lub wklejona treść + opcjonalne hasło klucza (passphrase) |
 | **Certyfikat** | Klucz prywatny + certyfikat SSH CA (`…-cert.pub`), każdy jako plik lub wklejony |
 | **Agent SSH** | Nic – klucze z `ssh-agent`, Pageant lub agenta KeePassXC / 1Password |
@@ -68,7 +68,7 @@ Przy pierwszym połączeniu klucz hosta jest zapamiętywany w sejfie (TOFU – *
 ## Terminal
 
 - xterm.js z pełną paletą 16 kolorów – `mc`, `htop`, `vim` wyglądają poprawnie.
-- **Kopiowanie:** zaznaczenie + **Ctrl+C** (bez zaznaczenia Ctrl+C wysyła przerwanie do programu), **Ctrl+Shift+C** zawsze kopiuje; **Ctrl+V** wkleja; środkowy przycisk myszy wkleja zaznaczenie; prawy przycisk – menu (kopiuj, wklej, wyczyść ekran).
+- **Kopiowanie:** zaznaczenie + **Ctrl+C** (bez zaznaczenia Ctrl+C wysyła przerwanie do programu), **Ctrl+Shift+C** zawsze kopiuje; **Ctrl+V** wkleja; środkowy przycisk myszy wkleja zaznaczenie; prawy przycisk – menu (kopiuj, wklej, wyczyść ekran); po wybraniu *Ustawienia → Motyw kolorystyczny → Prawy przycisk myszy w terminalu SSH → Kopiuj / wklej* prawy przycisk kopiuje zaznaczenie, a bez zaznaczenia wkleja (jak w PuTTY), menu otwiera wtedy Ctrl/Alt + prawy przycisk. Gdy program obsługuje mysz (mc, vim, tmux), kliknięcie trafia do niego – z Shift kopiuje lub wkleja.
 - **Bufor historii** – domyślnie 10 000 linii, zmiana w *Ustawienia → Terminal SSH* (100–200 000). Po rozłączeniu nadal możesz przewijać, aby zobaczyć co się działo.
 - **Połącz ponownie:** **F5** / **Ctrl+R** albo przycisk na zakładce.
 - **Przeciągnij pliki lub katalogi** na terminal (albo skopiuj je w menedżerze plików i naciśnij **Ctrl+V** w terminalu) – zostaną wysłane przez SFTP do **bieżącego katalogu powłoki** (do katalogu domowego, jeśli nie da się go odczytać). Wysyłane jest wszystko, także `.git`, `node_modules` czy `target`. Postęp widać na przycisku **Pliki (SFTP)**, przerwać można w oknie SFTP.

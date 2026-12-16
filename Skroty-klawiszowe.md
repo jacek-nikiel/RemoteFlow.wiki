@@ -42,7 +42,8 @@ W terminalu SSH i w obrazie RDP klawisze Ctrl+L, Ctrl+B, Ctrl+K, Ctrl+R i F5 tra
 | **Ctrl+Shift+C** | Zawsze kopiuj |
 | **Ctrl+V** | Wklej |
 | Środkowy przycisk myszy | Wklej zaznaczenie |
-| Prawy przycisk myszy | Menu: kopiuj, wklej, wyczyść ekran |
+| Prawy przycisk myszy | Menu: kopiuj, wklej, wyczyść ekran (albo kopiuj / wklej – zob. Ustawienia) |
+| Ctrl/Alt + prawy przycisk myszy | Menu, gdy prawy przycisk kopiuje / wkleja |
 
 ## Menedżer SFTP
 

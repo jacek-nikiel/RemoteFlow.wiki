@@ -9,7 +9,7 @@ Gear icon in the header. Appearance changes apply immediately; save the rest wit
 | Section | Options |
 |---|---|
 | **Interface language** | English / Polski – applies immediately, also on the login screen |
-| **Colour theme** | Light / dark; **Dark SSH terminal in the light theme**; Linux: **Window rendering** (*Compatible* for a blank or flickering window) |
+| **Colour theme** | Light / dark; **Dark SSH terminal in the light theme**; **Right mouse button in the SSH terminal** (menu or copy / paste like PuTTY); Linux: **Window rendering** (*Compatible* for a blank or flickering window) |
 | **RDP client (Linux)** | Built-in or **FreeRDP in window** – see [RDP connections](RDP-Connections) |
 | **SSH terminal** | **History buffer (lines)** (default 10,000, range 100–200,000) |
 | **Confirmations** | Ask before closing a connection; ask before closing the program; **Restore previous sessions** after unlocking (off by default – see [Tabs](Tabs-and-Split-Screen#restore-previous-sessions)) |

@@ -9,7 +9,7 @@ Ikona koła zębatego w nagłówku. Zmiany wyglądu działają od razu; pozosta�
 | Sekcja | Opcje |
 |---|---|
 | **Język interfejsu** | Polski / English – działa od razu, także na ekranie logowania |
-| **Motyw kolorystyczny** | Jasny / ciemny; **Ciemny terminal SSH w jasnym motywie**; Linux: **Renderowanie okna** (*Zgodne* przy pustym lub migającym oknie) |
+| **Motyw kolorystyczny** | Jasny / ciemny; **Ciemny terminal SSH w jasnym motywie**; **Prawy przycisk myszy w terminalu SSH** (menu albo kopiuj / wklej jak w PuTTY); Linux: **Renderowanie okna** (*Zgodne* przy pustym lub migającym oknie) |
 | **Klient RDP (Linux)** | Wbudowany albo **FreeRDP w oknie** – zobacz [Połączenia RDP](Polaczenia-RDP) |
 | **Terminal SSH** | **Bufor historii** – liczba linii (domyślnie 10 000, zakres 100–200 000) |
 | **Potwierdzenia** | Pytaj przed zamknięciem połączenia; pytaj przed zamknięciem programu; **Przywróć poprzednie sesje** po odblokowaniu (domyślnie wyłączone – zob. [Zakładki](Zakladki-i-podzial-ekranu#przywracanie-poprzednich-sesji)) |

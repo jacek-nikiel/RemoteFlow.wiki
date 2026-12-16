@@ -42,7 +42,8 @@ In an SSH terminal or an RDP picture, Ctrl+L, Ctrl+B, Ctrl+K, Ctrl+R and F5 go t
 | **Ctrl+Shift+C** | Always copy |
 | **Ctrl+V** | Paste |
 | Middle mouse button | Paste the selection |
-| Right mouse button | Menu: copy, paste, clear screen |
+| Right mouse button | Menu: copy, paste, clear screen (or copy / paste – see Settings) |
+| Ctrl/Alt + right mouse button | Menu, when the right button copies / pastes |
 
 ## SFTP manager
 
